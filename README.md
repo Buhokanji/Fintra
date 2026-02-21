@@ -1,8 +1,7 @@
 # Fintra - Control inteligente de tus finanzas 🚀
 
 **Fintra** es una aplicación web y móvil (PWA/Android) diseñada para ayudarte a gestionar tus ingresos y gastos de forma sencilla, visual y moderna. Construida con tecnologías web puras y lista para ser usada en tu dispositivo Android.
-
-![Fintra Banner](https://via.placeholder.com/800x400.png?text=Fintra+Finance+App)
+}
 
 ## ✨ Características Principales
 

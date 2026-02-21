@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Fintra | Control inteligente de tus finanzas</title>
+    <meta name="description" content="Gestiona tus ingresos y gastos de forma sencilla y visual.">
+    <!-- PWA -->
+    <meta name="theme-color" content="#121212">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/192x192.png?text=F">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Fintra</h1>
+            <p>Control inteligente de tus finanzas</p>
+        </header>
+
+        <!-- Seccion Inicio: Dashboard y Formulario -->
+        <div id="section-home" class="section-content active">
+            <!-- Dashboard -->
+            <section class="dashboard">
+                <div class="stat-card income">
+                    <span class="stat-label">Ingresos</span>
+                    <span class="stat-value" id="total-ingresos">$0</span>
+                </div>
+                <div class="stat-card expense">
+                    <span class="stat-label">Gastos</span>
+                    <span class="stat-value" id="total-gastos">$0</span>
+                </div>
+                <div class="stat-card balance">
+                    <span class="stat-label">Balance</span>
+                    <span class="stat-value" id="balance-total">$0</span>
+                </div>
+            </section>
+
+            <div class="card">
+                <h2 class="card-title">Nuevo Movimiento</h2>
+                <form id="movimiento-form">
+                    <div class="form-group">
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo" required>
+                            <option value="ingreso">Ingreso</option>
+                            <option value="gasto" selected>Gasto</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="monto">Monto</label>
+                        <input type="number" id="monto" placeholder="Ej: 50000" step="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoria">Categoría</label>
+                        <select id="categoria" required>
+                            <option value="Comida">Comida</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Ocio">Ocio</option>
+                            <option value="Estudio">Estudio</option>
+                            <option value="Sueldo">Sueldo</option>
+                            <option value="Vivienda">Vivienda</option>
+                            <option value="Salud">Salud</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" rows="2" placeholder="Opcional"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Registrar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Seccion Estadisticas -->
+        <div id="section-stats" class="section-content">
+            <div class="card">
+                <h2 class="card-title">Distribución de Gastos</h2>
+                <div class="chart-container">
+                    <canvas id="gastos-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Database Management -->
+            <div class="card">
+                <h2 class="card-title">Base de Datos</h2>
+                <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 15px;">
+                    Respalda tu información local.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button id="btn-exportar" class="filter-btn" style="flex: 1;">Exportar</button>
+                    <button id="btn-importar-trigger" class="filter-btn" style="flex: 1;">Importar</button>
+                    <input type="file" id="input-importar" accept=".json" style="display: none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Seccion Historial -->
+        <div id="section-history" class="section-content">
+            <div class="card">
+                <div class="card-title" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                    <span>Historial</span>
+                    <div class="filters" id="periodo-filtros">
+                        <button class="filter-btn active" data-periodo="todo">Todo</button>
+                        <button class="filter-btn" data-periodo="semana">Semana</button>
+                        <button class="filter-btn" data-periodo="mes">Mes</button>
+                    </div>
+                </div>
+
+                <div class="movements-container" id="lista-movimientos">
+                    <div class="empty-state">No hay registros.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegacion Inferior Mobile -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-target="section-home">
+            <span class="nav-icon">🏠</span>
+            <span>Inicio</span>
+        </button>
+        <button class="nav-item" data-target="section-history">
+            <span class="nav-icon">📋</span>
+            <span>Historial</span>
+        </button>
+        <button class="nav-item" data-target="section-stats">
+            <span class="nav-icon">📊</span>
+            <span>Estadísticas</span>
+        </button>
+    </nav>
+
+    <!-- JS -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
